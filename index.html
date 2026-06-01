@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>KTET GURU PEDAGOGY PRACTICE TEST</title>
+  <style>
+  /* Base Reset & Mobile-First Variables */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* Blue Theme Colors */
+    --primary-color: #1E40AF; /* Dark Blue */
+    --primary-light: #E0E7FF; /* Light Blue BG */
+    --primary-dark: #1E3A8A;  /* Extra Dark Blue */
+    --accent-color: #60A5FA;   /* Accent Blue */
+    --success-color: #1D9E75;
+    --success-bg: #EAF3DE;
+    --error-color: #E24B4A;
+    --error-bg: #FCEBEB;
+    --text-main: #2D3748;
+    --text-muted: #718096;
+    --border-color: #E2E8F0;
+  }
+
+  body {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 40%, #334155 100%);
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #app {
+    padding: 10px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Sticky Header/Top Bar Card */
+  .top-bar {
+    background: var(--primary-color);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+  }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .header-profile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Pushes the image container to the right side */
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .header-text-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 70%;
+  }
+
+  /* WhatsApp Actions in Banner */
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #25D366;
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.1s ease;
+  }
+
+  .whatsapp-btn:active {
+    transform: scale(0.95);
+  }
+
+  .profile-pic {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    object-fit: cover;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+  }
+
+  .quiz-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .q-badge {
+    background: #3B82F6;
+    color: #EFF6FF;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .timer-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-dark);
+    border-radius: 20px;
+    padding: 4px 12px;
+  }
+
+  .timer-label {
+    font-size: 10px;
+    color: #93C5FD;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .timer-txt {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer-txt.red {
+    color: #F87171;
+    animation: pulse 1s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { opacity: 1; }
+    to { opacity: 0.7; }
+  }
+
+  /* Question Card Wrapper */
+  .q-container {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  }
+
+  .q-num {
+    font-size: 11px;
+    color: var(--primary-color);
+    font-weight: 600;
+    background: var(--primary-light);
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .q-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.5;
+    margin-top: 8px;
+    margin-bottom: 14px;
+    word-break: break-word;
+  }
+
+  /* Options Layout */
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid var(--border-color);
+    background: #fff;
+    transition: all 0.15s ease;
+    min-height: 48px;
+  }
+
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .opt-key.A { background: #E6F1FB; color: #0C447C; }
+  .opt-key.B { background: #FAEEDA; color: #633806; }
+  .opt-key.C { background: #FBEAF0; color: #72243E; }
+  .opt-key.D { background: #EAF3DE; color: #27500A; }
+
+  .opt-txt {
+    font-size: 13.5px;
+    color: var(--text-main);
+    font-weight: 500;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+
+  /* Selection States */
+  .opt.unanswered:active {
+    background: var(--primary-light);
+    border-color: #60A5FA;
+  }
+
+  .opt.correct-ans {
+    border-color: var(--success-color);
+    background: var(--success-bg);
+    pointer-events: none;
+  }
+  .opt.correct-ans .opt-key {
+    background: var(--success-color);
+    color: #fff;
+  }
+  .opt.correct-ans .opt-txt {
+    color: #085041;
+    font-weight: 600;
+  }
+
+  .opt.wrong-ans {
+    border-color: var(--error-color);
+    background: var(--error-bg);
+    pointer-events: none;
+  }
+  .opt.wrong-ans .opt-key {
+    background: var(--error-color);
+    color: #fff;
+  }
+  .opt.wrong-ans .opt-txt {
+    color: #791F1F;
+  }
+
+  .opt.neutral-locked {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  /* Explanations block */
+  .exp-box {
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    box-shadow: inset 2px 0 0px rgba(0,0,0,0.1);
+    word-break: break-word;
+  }
+
+  .exp-box.correct {
+    background: var(--success-bg);
+    border: 1px solid #5DCAA5;
+    color: #085041;
+  }
+
+  .exp-box.wrong {
+    background: var(--error-bg);
+    border: 1px solid #F09595;
+    color: #791F1F;
+  }
+
+  .exp-label {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  /* Bottom Submit Button Container */
+  .action-container {
+    margin-top: 8px;
+    margin-bottom: 24px;
+  }
+
+  .btn-submit-all {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #2563EB;
+    color: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: background 0.2s;
+  }
+
+  .btn-submit-all:active {
+    transform: scale(0.99);
+  }
+
+  /* Result Dashboards */
+  .result-top {
+    background: var(--primary-color);
+    border-radius: 12px;
+    padding: 24px 14px;
+    text-align: center;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+
+  .score-ring {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 4px solid var(--accent-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+  }
+
+  .score-big {
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .score-sub {
+    font-size: 12px;
+    color: #93C5FD;
+    margin-top: 2px;
+  }
+
+  .result-label {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .result-sub {
+    font-size: 13px;
+    color: #93C5FD;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .stat-c {
+    border-radius: 10px;
+    padding: 10px 6px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  }
+
+  .stat-c.green { background: var(--success-bg); }
+  .stat-c.red { background: var(--error-bg); }
+  .stat-c.gray { background: #EDF2F7; }
+
+  .stat-n {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .stat-c.green .stat-n { color: var(--success-color); }
+  .stat-c.red .stat-n { color: var(--error-color); }
+  .stat-c.gray .stat-n { color: var(--text-main); }
+
+  .stat-l {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* Review Cards Section */
+  .review-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 16px 0 8px;
+    padding-left: 2px;
+  }
+
+  .r-card {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    padding: 14px;
+    margin-bottom: 10px;
+    background: #fff;
+    word-break: break-word;
+  }
+
+  .r-card.rc { border-left: 4px solid var(--success-color); }
+  .r-card.rw { border-left: 4px solid var(--error-color); }
+  .r-card.rs { border-left: 4px solid var(--text-muted); }
+
+  .r-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .r-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+
+  .r-badge.rc { background: var(--success-bg); color: #27500A; }
+  .r-badge.rw { background: var(--error-bg); color: #791F1F; }
+  .r-badge.rs { background: #EDF2F7; color: var(--text-muted); }
+
+  .r-qnum {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .r-qtxt {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+
+  .r-ans {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .r-ans.correct { background: var(--success-bg); color: #085041; }
+  .r-ans.wrong { background: var(--error-bg); color: #791F1F; }
+
+  .r-exp {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    border-top: 1px solid var(--border-color);
+    padding-top: 8px;
+    margin-top: 8px;
+  }
+
+  .restart-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  /* Specific Adjustments for smaller screens */
+  @media(max-width: 400px) {
+    .quiz-title { font-size: 13px; }
+    .whatsapp-btn { font-size: 10px; padding: 5px 8px; }
+    .profile-pic { width: 36px; height: 36px; }
+    .header-text-block { max-width: 65%; }
+  }
+
+  @media(max-width: 350px) {
+    .quiz-title { font-size: 11px; }
+    .timer-txt { font-size: 14px; }
+    .opt-txt { font-size: 12.5px; }
+    .whatsapp-btn { font-size: 9px; padding: 4px 6px; }
+  }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <div id="view"></div>
+</div>
+
+<script>
+// Clapping sound asset used for correct answers
+const sndCorrect = new Audio("applause.mp3");
+
+const Q = [
+  {
+    q: "In which year was the first meeting of the 'Aryavaidyasamajam' annual assembly held in Kottakkal?",
+    o: ["1078 (Malayalam Era)", "1079 (Malayalam Era)", "1859", "1903"],
+    a: 0,
+    e: "Explanation: 'ആര്യവൈദ്യസമാജം' എന്ന സംഘടനയുടെ ആദ്യ വാർഷിക സമ്മേളനം കോട്ടയ്ക്കലിൽ വെച്ച് നടന്നത് കൊല്ലവർഷം (Malayalam Era) 1078 മകരം 12, 13 തീയതികളിലാണ്."
+  },
+  {
+    q: "Name the social reformer who challenged the social abuse of caste pollution by digging common wells open to everyone.",
+    o: ["Chattampi Swamikal", "Vaikunta Swamikal", "Sri Narayana Guru", "Ayyankali"],
+    a: 1,
+    e: "Explanation: അവശവിഭാഗങ്ങൾക്ക് (അവർണ്ണർക്ക്) പൊതുക്കിണറുകളിൽ നിന്ന് വെള്ളമെടുക്കാൻ അനുവാദമില്ലാതിരുന്ന കാലത്ത്, എല്ലാവർക്കും ഉപയോഗിക്കാവുന്ന പൊതുക്കിണറുകൾ നിർമ്മിച്ച് ജാതിവിവേചനത്തെ വെല്ലുവിളിച്ചത് വൈകുണ്ഠ സ്വാമികളാണ്."
+  },
+  {
+    q: "Which reformer introduced the practice of community inter-dining known as 'Samapanthibhojanam'?",
+    o: ["Sahodaran Ayyappan", "Vaikunta Swamikal", "Vagbhatananda", "Pandit K.P. Karuppan"],
+    a: 1,
+    e: "Explanation: ജാതിവേർതിരിവുകൾ ഇല്ലാതാക്കാൻ എല്ലാ വിഭാഗം ആളുകളെയും ഒരുമിച്ചിരുത്തി ഭക്ഷണം പാകം ചെയ്തു കഴിപ്പിക്കുന്ന 'സമപന്തിഭോജനം' ആരംഭിച്ചത് വൈകുണ്ഠ സ്വാമികളാണ്."
+  },
+  {
+    q: "Which organization was founded by Vaikunta Swamikal for carrying out social reforms?",
+    o: ["Sadhujana Paripalana Sangham", "Samatwasamajam", "Nair Service Society", "Yoga Kshema Sabha"],
+    a: 1,
+    e: "Explanation: സാമൂഹിക അസമത്വങ്ങൾക്കെതിരെയും ആചാര പരിഷ്കരണങ്ങൾക്കായും വൈകുണ്ഠ സ്വാമികൾ രൂപീകരിച്ച സംഘടനയാണ് 'സമത്വസമാജം'."
+  },
+  {
+    q: "In which year was the Uthram Thirunal Maharaja forced to permit Channar women to wear jackets?",
+    o: ["1856", "1859", "1888", "1893"],
+    a: 1,
+    e: "Explanation: ചാന്നാർ സ്ത്രീകൾക്ക് മേൽക്കുപ്പായം ധരിക്കാനുള്ള അവകാശത്തിനായി നടന്ന ചാന്നാർ സമരത്തിന്റെ (മേൽശീല കലാപം) ഫലമായി 1859-ൽ ഉത്രം തിരുനാൾ മഹാരാജാവ് അവർക്ക് ജാക്കറ്റ് ധരിക്കാൻ അനുവാദം നൽകാൻ നിർബന്ധിതനായി."
+  },
+  {
+    q: "Who was the philanthropist born at Kannammoola in Thiruvananthapuram who argued for the temple entry of depressed classes?",
+    o: ["Sri Narayana Guru", "Vaikunta Swamikal", "Chattampi Swamikal", "Vakkom Abdul Khader Maulavi"],
+    a: 2,
+    e: "Explanation: തിരുവനന്തപുരത്തെ കണ്ണമ്മൂലയിൽ ജനിച്ച ചട്ടമ്പിസ്വാമികൾ, പാർശ്വവത്കരിക്കപ്പെട്ട ജനവിഭാഗങ്ങളുടെ (depressed classes) സഞ്ചാര സ്വാതന്ത്ര്യത്തിനും ക്ഷേത്രപ്രവേശനത്തിനും വേണ്ടി ശക്തമായി വാദിച്ച വ്യക്തിയാണ്."
+  },
+  {
+    q: "What was the real name of the social reformer Chattampi Swamikal?",
+    o: ["Nanu", "Kunjan Pillai", "Ayyappan", "Kumaran"],
+    a: 2,
+    e: "Explanation: ചട്ടമ്പിസ്വാമികളുടെ യഥാർത്ഥ നാമം 'അയ്യപ്പൻ' എന്നായിരുന്നു. ഗുരുകുല വിദ്യാഭ്യാസ കാലത്ത് അച്ചടക്കം നിയന്ത്രിക്കുന്ന ചുമതല (ചട്ടക്കാരൻ) ഉണ്ടായിരുന്നതിനാലാണ് അദ്ദേഹം പിന്നീട് 'ചട്ടമ്പിസ്വാമികൾ' എന്നറിയപ്പെട്ടത്."
+  },
+  {
+    q: "Which of the following is a major literary work written by Chattampi Swamikal?",
+    o: ["Atmopadesasatakam", "Vedadhikaranirupanam", "Darsanamala", "Daivadasakam"],
+    a: 1,
+    e: "Explanation: വേദങ്ങൾ പഠിക്കാൻ ബ്രാഹ്മണർക്ക് മാത്രമല്ല സമൂഹത്തിലെ എല്ലാ മനുഷ്യർക്കും അവകാശമുണ്ടെന്ന് സമർത്ഥിച്ച ചട്ടമ്പിസ്വാമികളുടെ പ്രശസ്തമായ കൃതിയാണ് 'വേദാധികാരനിരൂപണം'."
+  },
+  {
+    q: "Beside Vedadhikaranirupanam, which other book listed in the text was authored by Chattampi Swamikal?",
+    o: ["Pracheenamalyalam", "Ningalkkum IAS Nedaam", "Swadeshabhimani", "Al Islam"],
+    a: 0,
+    e: "Explanation: ചട്ടമ്പിസ്വാമികൾ രചിച്ച മറ്റൊരു പ്രധാന കൃതിയാണ് 'പ്രാചീനമലയാളം' (Pracheenamalyalam)."
+  },
+  {
+    q: "At which place is the samadhi of Chattampi Swamikal located?",
+    o: ["Chempazhanti", "Panmana", "Kannammoola", "Eraviperoor"],
+    a: 1,
+    e: "Explanation: ചട്ടമ്പിസ്വാമികൾ സമാധിയായത് കൊല്ലം ജില്ലയിലെ 'പന്മന' എന്ന സ്ഥലത്താണ്."
+  },
+  {
+    q: "In which year did the historic consecration of the idol of Lord Shiva at Aruvippuram take place?",
+    o: ["1903", "1893", "1888", "1859"],
+    a: 2,
+    e: "Explanation: കേരളത്തിലെ സാമൂഹിക നവോത്ഥാന ചരിത്രത്തിൽ വലിയ മാറ്റങ്ങൾക്ക് വഴിവെച്ച അരുവിപ്പുറം ശിവപ്രതിഷ്ഠ ശ്രീനാരായണഗുരു നിർവ്വഹിച്ചത് 1888-ലാണ്."
+  },
+  {
+    q: "Which social reformer led the consecration at Aruvippuram that caused the rise of new insights in the social sphere?",
+    o: ["Chattampi Swamikal", "Vaikunta Swamikal", "Sri Narayana Guru", "Ayyankali"],
+    a: 2,
+    e: "Explanation: അരുവിപ്പുറത്ത് ശിവവിഗ്രഹം പ്രതിഷ്ഠിച്ചുകൊണ്ട് ജാതിവ്യവസ്ഥയുടെ അടിത്തറയെ വെല്ലുവിളിക്കുകയും പുതിയ മാറ്റങ്ങൾക്ക് തുടക്കമിടുകയും ചെയ്തത് ശ്രീനാരായണഗുരുവാണ്."
+  },
+  {
+    q: "Which socio-religious organization was founded in the year 1903 to propagate the teachings of Guru?",
+    o: ["Samatwasamajam", "Sree Narayana Dharma Paripalana Yogam", "Sadhu Jana Paripalana Sangham", "Muslim Aikya Sangham"],
+    a: 1,
+    e: "Explanation: ശ്രീനാരായണഗുരുവിന്റെ ആശയങ്ങളും ദർശനങ്ങളും പ്രചരിപ്പിക്കുന്നതിനായി 1903-ൽ 'ശ്രീനാരായണ ധർമ്മ പരിപാലന യോഗം' (SNDP Yogam) സ്ഥാപിതമായി."
+  },
+  {
+    q: "At which place in Thiruvananthapuram was Sree Narayana Guru born?",
+    o: ["Venganoor", "Kannammoola", "Chempazhanti", "Aruvippuram"],
+    a: 2,
+    e: "Explanation: പ്രശസ്ത സാമൂഹിക പരിഷ്കർത്താവായ ശ്രീനാരായണഗുരു ജനിച്ചത് തിരുവനന്തപുരം ജില്ലയിലെ 'ചെമ്പഴന്തി'യിലാണ്."
+  },
+  {
+    q: "Which of the following is a major work composed by Sree Narayana Guru?",
+    o: ["Pracheenamalyalam", "Pedadhikaranirupanam", "Daivadasakam", "Muslim"],
+    a: 2,
+    e: "Explanation: ശ്രീനാരായണഗുരുവിന്റെ പ്രധാന കൃതികളിൽ ഒന്നാണ് വിഖ്യാതമായ പ്രാർത്ഥനാ ഗീതമായ 'ദൈവദശകം' (Daivadasakam)."
+  },
+  {
+    q: "At which temple did Sree Narayana Guru perform the 'Sivalingapratishta'?",
+    o: ["Kalavankodam Temple", "Karamukku Temple", "Aruvippuram Temple", "Sarada Temple"],
+    a: 2,
+    e: "Explanation: ശ്രീനാരായണഗുരു നടത്തിയ പ്രതിഷ്ഠകളിൽ ഏറ്റവും പ്രധാനപ്പെട്ട 'ശിവലിംഗ പ്രതിഷ്ഠ' നടന്നത് അരുവിപ്പുറം ക്ഷേത്രത്തിലാണ്."
+  },
+  {
+    q: "At which temple did Sree Narayana Guru establish a Deepapratishta (consecration of a lamp)?",
+    o: ["Kalavankodam", "Karamukku", "Sivagiri", "Aluva"],
+    a: 1,
+    e: "Explanation: വിഗ്രഹങ്ങൾക്ക് പകരം ജ്ഞാനത്തിന്റെ പ്രതീകമായി വിളക്ക് പ്രതിഷ്ഠിച്ച 'ദീപപ്രതിഷ്ഠ' ഗുരു നിർവ്വഹിച്ചത് 'കാരമുക്ക്' ക്ഷേത്രത്തിലാണ്."
+  },
+  {
+    q: "Where did Sree Narayana Guru perform a consecration using a mirror in which 'Om' was inscribed?",
+    o: ["Kalavankodam in Alappuzha district", "Karamukku in Thrissur district", "Panmana in Kollam district", "Venganoor in Thiruvananthapuram"],
+    a: 0,
+    e: "Explanation: ശ്രീനാരായണഗുരു തന്റെ അവസാനത്തെ പ്രതിഷ്ഠയായി വിഗ്രഹങ്ങൾക്ക് പകരം 'ഓം' എന്ന് രേഖപ്പെടുത്തിയ കണ്ണാടി പ്രതിഷ്ഠിച്ചത് ആലപ്പുഴ ജില്ലയിലെ 'കളവങ്കോടം' എന്ന സ്ഥലത്താണ്."
+  },
+  {
+    q: "Where did Sree Narayana Guru convene an All Religion Conference?",
+    o: ["Kottakkal", "Aluva", "Sivagiri", "Varkala"],
+    a: 1,
+    e: "Explanation: \"വാദിക്കാനും ജയിക്കാനുമല്ല, അറിയാനും അറിയിക്കാനുമാണ്\" എന്ന ആപ്തവാക്യത്തോടെ ശ്രീനാരായണഗുരു സർവ്വമത സമ്മേളനം (All Religion Conference) വിളിച്ചുകൂട്ടിയത് 'ആലുവ'യിൽ വെച്ചാണ്."
+  },
+  {
+    q: "Name the reformer who strived for the uplift of the depressed classes and founded the Sadhujana Paripalana Sangham.",
+    o: ["Pandit K.P. Karuppan", "Sahodaran Ayyappan", "Ayyankali", "Poykayil Sree Kumara Gurudevan"],
+    a: 2,
+    e: "Explanation: അധഃസ്ഥിത ജനവിഭാഗങ്ങളുടെ സാമൂഹിക പുരോഗതിക്കും അവകാശ സംരക്ഷണത്തിനുമായി പ്രവർത്തിക്കുകയും 'സാധുജന പരിപാലന സംഘം' രൂപീകരിക്കുകയും ചെയ്തത് അയ്യങ്കാളിയാണ്."
+  },
+  {
+    q: "In which year was a school established exclusively for the depressed classes by Ayyankali?",
+    o: ["1893", "1903", "1904", "1907"],
+    a: 2,
+    e: "Explanation: പിന്നാക്ക ജനവിഭാഗങ്ങളിലെ കുട്ടികൾക്ക് വിദ്യാഭ്യാസം ഉറപ്പാക്കുന്നതിനായി 1904-ൽ അയ്യങ്കാളി അവർക്കായി മാത്രമായി ഒരു വിദ്യാലയം സ്ഥാപിച്ചു."
+  },
+  {
+    q: "At which place in Thiruvananthapuram district was the social reformer Ayyankali born?",
+    o: ["Chempazhanti", "Kannammoola", "Venganoor", "Eraviperoor"],
+    a: 2,
+    e: "Explanation: നവോത്ഥാന നായകനായ അയ്യങ്കാളി ജനിച്ചത് തിരുവനന്തപുരം ജില്ലയിലെ 'വെങ്ങാനൂർ' എന്ന ഗ്രാമത്തിലാണ്."
+  },
+  {
+    q: "What was the name of the historic protest route journey undertaken by Ayyankali in 1893 to break social prohibitions?",
+    o: ["Channar Revolt", "Upper Cloth Mutiny", "Historic Journey in Villuvandi", "Kallumaalas Agitation"],
+    a: 2,
+    e: "Explanation: പൊതുവഴികളിലൂടെ സഞ്ചരിക്കാൻ താഴ്ന്ന ജാതിക്കാർക്ക് അവകാശമില്ലാതിരുന്ന കാലത്ത് വിലക്കുകളെ ലംഘിച്ചുകൊണ്ട് 1893-ൽ അയ്യങ്കാളി നടത്തിയ പ്രതിഷേധ സമരയാത്രയാണ് 'വില്ലുവണ്ടി യാത്ര'."
+  },
+  {
+    q: "Which agitation was spearheaded to protest against lower-caste women being forced to wear stone chains as a symbol of inferior status?",
+    o: ["Channar Revolt", "Kallumaalas Agitation", "Tolviraku Revolt", "Mechilpullu Revolt"],
+    a: 1,
+    e: "Explanation: ദളിത് സ്ത്രീകൾ തങ്ങളുടെ കീഴ്ജാതി അവസ്ഥയുടെ അടയാളമായി കല്ലുമാലകൾ ധരിക്കണമെന്ന വ്യവസ്ഥയ്ക്കെതിരെ കല്ലുമാലകൾ ഉപേക്ഷിക്കാൻ അയ്യങ്കാളിയുടെ നേതൃത്വത്തിൽ നടന്ന സമരമാണ് 'കല്ലുമാല സമരം'."
+  },
+  {
+    q: "Which social reformer founded the magazines Muslim and Al Islam along with the newspaper Swadeshabhimani?",
+    o: ["Ramakrishna Pillai", "Vakkom Abdul Khader Maulavi", "Sree Kumara Gurudevan", "Sir Syed Ahmad Khan"],
+    a: 1,
+    e: "Explanation: സാമൂഹിക പരിഷ്കരണത്തിനും അറിവ് പകരുന്നതിനുമായി 'മുസ്ലിം', 'അൽ ഇസ്ലാം' എന്നീ മാസികകളും 'സ്വദേശാഭിമാനി' പത്രവും സ്ഥാപിച്ചത് വക്കം അബ്ദുൽ ഖാദർ മൗലവിയാണ്."
+  },
+  {
+    q: "Which organization, established at Kodungallur, did Vakkom Abdul Khader Maulavi collaborate with?",
+    o: ["Muslim Aikya Sangham", "Samatwasamajam", "Prarthana Samaj", "Arya Samaj"],
+    a: 0,
+    e: "Explanation: കൊടുങ്ങല്ലൂരിൽ സ്ഥാപിതമായ 'മുസ്ലിം ഐക്യസംഘം' എന്ന സംഘടനയുടെ പ്രവർത്തനങ്ങളിൽ വക്കം മൗലവി സജീവമായി സഹകрилиരുന്ന്."
+  },
+  {
+    q: "Which newspaper was confiscated by the Divan of Travancore in 1910, resulting in the expulsion of its editor?",
+    o: ["Al Islam", "Swadeshabhimani", "Muslim", "Mitavadi"],
+    a: 1,
+    e: "Explanation: തിരുവിതാംകൂർ ഭരണകൂടത്തിന്റെ അഴിമതികളെയും ദിവാന്റെ നയങ്ങളെയും വിമർശിച്ചതിന്റെ പേരിൽ 1910-ൽ കണ്ടുകെട്ടപ്പെടുകയും നിരോധിക്കപ്പെടുകയും ചെയ്ത പത്രമാണ് 'സ്വദേശാഭിമാനി'."
+  },
+  {
+    q: "Who was the editor of the Swadeshabhimani newspaper when it was confiscated in 1910?",
+    o: ["Vakkom Abdul Khader Maulavi", "Ramakrishna Pillai", "Vagbhatananda", "V.T. Bhattathiripad"],
+    a: 1,
+    e: "Explanation: പത്രസ്വാതന്ത്ര്യത്തിനായി വിട്ടുവീഴ്ചയില്ലാതെ പോരാടുകയും അതിന്റെ പേരിൽ 1910-ൽ തിരുവിതാംകൂറിൽ നിന്നും നാടുകടത്തപ്പെടുകയും ചെയ്ത സ്വദേശാഭിമാനി പത്രത്തിന്റെ പത്രാധിപർ രാമകൃഷ്ണപിള്ള ആയിരുന്നു."
+  },
+  {
+    q: "Which organization was founded by Poykayil Sree Kumara Gurudevan to fight caste discrimination?",
+    o: ["Yogakshema Sabha", "Nair Service Society", "Pratyaksha Raksha Daiva Sabha", "Araya Samajam"],
+    a: 2,
+    e: "Explanation: ജാതിവിവേചനങ്ങൾക്കും ചൂഷണങ്ങൾക്കുമെതിരെ പൊയ്കയിൽ ശ്രീ കുമാരഗുруദേവൻ സ്ഥാപിച്ച സംഘടനയാണ് 'പ്രത്യക്ഷ രക്ഷാ ദൈവ സഭ' (PRDS)."
+  },
+  {
+    q: "Which social reformer from Malabar founded the 'Atmavidyasamgham' to create public awareness against superstitions?",
+    o: ["Brahmananda Sivayogi", "Vagbhatananda", "V.T. Bhattathiripad", "K. Kelappan"],
+    a: 1,
+    e: "Explanation: മലബാറിലെ പ്രമുഖ സാമൂഹിക പരിഷ്കർത്താവായ വാഗ്ഭടാനന്ദൻ, അന്ധവിശ്വാസങ്ങൾക്കെതിരെ ജനങ്ങളെ ബോധവത്കരിക്കാനുമായി 'ആത്മവിദ്യാസംഘം' സ്ഥാപിച്ചു."
+  },
+  {
+    q: "What was the name of the social protest led by Kandakai Kunhakkamma of Kandakai village in Kannur?",
+    o: ["Tolviraku Revolt", "Mechilpullu Revolt", "Kallumaalas Agitation", "Anti-War March"],
+    a: 1,
+    e: "Explanation: കണ്ണൂരിലെ കണ്ടകൈ ഗ്രാമത്തിൽ ജന്മിമാരുടെ വിവേചനങ്ങൾക്കെതിരെ കണ്ടകൈ കുഞ്ഞാക്കമ്മയുടെ നേതൃത്വത്തിൽ നടന്ന സമരമാണ് 'മേച്ചിൽപുല്ല് സമരം' (Mechilpullu Revolt)."
+  },
+  {
+    q: "Which historical incident took place at Cheemeni in Kasaragod where working-class women fought against discrimination?",
+    o: ["Channar Revolt", "Kallumaalas Agitation", "Tolviraku Revolt", "Anti-War March"],
+    a: 2,
+    e: "Explanation: കാസർകോട്ടെ ചീമേനിയിൽ ജന്മിത്വ ചൂഷണങ്ങൾക്കെതിരെയും അധ്വാനിക്കുന്ന സ്ത്രീകളുടെ അവകാശങ്ങൾക്കായും നടന്ന സമരമാണ് 'തോൽവിറക് സമരം' (Tolviraku Revolt)."
+  },
+  {
+    q: "Which play was written by V.T. Bhattathiripad to challenge the tragic plight of Namboothiri women?",
+    o: ["Rithumati", "Adukkalayil ninnu Arangathhekku", "Jathikummi", "Balika"],
+    a: 1,
+    e: "Explanation: നമ്പൂതിരി സമുദായത്തിലെ സ്ത്രീകൾ അനുഭവിച്ചിരുന്ന യാഥാസ്ഥിതിക കഷ്ടപ്പാടുകളെ തുറന്നുകാട്ടിയ വി.ടി. ഭട്ടതിരിപ്പാടിന്റെ വിപ്ലവകരമായ നാടകമാണ് 'അടുക്കളയിൽ നിന്ന് അരങ്ങത്തേക്ക്'."
+  },
+  {
+    q: "Which progressive drama was authored by Premji to highlight structural social issues facing women?",
+    o: ["Adukkalayil ninnu Arangathhekku", "Rithumati", "Swadeshabhimani", "Atmopadesasatakam"],
+    a: 1,
+    e: "Explanation: നമ്പൂതിരി സമുദായ പരിഷ്കരണങ്ങൾക്കായി പ്രേംജി രചിച്ച പ്രശസ്തമായ സാമൂഹിക നാടകമാണ് 'ഋതുമതി' (Rithumati)."
+  },
+  {
+    q: "Who is historically known as the 'Father of Indian Renaissance'?",
+    o: ["Swami Vivekananda", "Swami Dayanand Saraswati", "Raja Rammohun Roy", "Jyotiba Phule"],
+    a: 2,
+    e: "Explanation: ഭാരതീയ സമൂഹത്തെ ആധുനികവത്കരിക്കുന്നതിന് തുടക്കമിട്ട രാജാ റാം മോഹൻ റോയിയെ 'ഇന്ത്യൻ നവോത്ഥാനത്തിന്റെ പിതാവ്' എന്ന് വിശേഷിപ്പിക്കുന്നു."
+  },
+  {
+    q: "Which reform movement was established in Bengal by Raja Rammohun Roy for the modernization of Indian society?",
+    o: ["Arya Samaj", "Brahma Samaj", "Prarthana Samaj", "Satya Shodak Samaj"],
+    a: 1,
+    e: "Explanation: വിഗ്രഹാരാധനയ്ക്കും അനാചാരങ്ങൾക്കുമെതിരെ ബംഗാളിൽ രാജാ റാം മോഹൻ റോയ് സ്ഥാപിച്ച പ്രസ്ഥാനമാണ് 'ബ്രഹ്മസമാജം'."
+  },
+  {
+    q: "Which socio-religious organization was established by Swami Dayanand Saraswati?",
+    o: ["Ramakrishna Mission", "Arya Samaj", "Aligarh Movement", "Self Respect Movement"],
+    a: 1,
+    e: "Explanation: \"വേദങ്ങളിലേക്ക് മടങ്ങുക\" എന്ന ആഹ്വാനം നൽകിക്കൊണ്ട് സ്വാമി ദയാനന്ദ സരസ്വതി സ്ഥാപിച്ച പരിഷ്കരണ പ്രസ്ഥാനമാണ് 'ആര്യസമാജം'."
+  },
+  {
+    q: "Which organization was founded by Jyotiba Phule to oppose social evils and Brahmanical supremacy?",
+    o: ["Prarthana Samaj", "Satya Shodak Samaj", "Hitakarini Samaj", "Theosophical Society"],
+    a: 1,
+    e: "Explanation: മഹാരാഷ്ട്രയിൽ ജാതി ചൂഷണങ്ങൾക്കെതിരെ പോരാടാൻ ജ്യോതിബാ ഫൂലെ സ്ഥാപിച്ച സംഘടനയാണ് 'സത്യശോധക് സമാജം'."
+  },
+  {
+    q: "What was the name of the institution established in Bombay by Pandita Ramabai for women's education?",
+    o: ["Arya Mahila Sabha", "Sarada Sadan", "Hitakarini Samaj", "Muslim Aikya Sangham"],
+    a: 1,
+    e: "Explanation: മുംബൈയിൽ (ബോംബെ) പണ്ഡിത രമാബായ് സ്ഥാപിച്ച സ്ത്രീ വിദ്യാഭ്യാസ-അഭയ കേന്ദ്രമാണ് 'ശാരദാ സദൻ'."
+  },
+  {
+    q: "Who founded the Ramakrishna Mission to propagate the teachings of his master?",
+    o: ["Raja Rammohun Roy", "Swami Dayanand Saraswati", "Swami Vivekananda", "Atmaram Pandurang"],
+    a: 2,
+    e: "Explanation: തന്റെ ഗുരുവായ ശ്രീരാമകൃഷ്ണ പരമഹംസരുടെ ദർശനങ്ങൾ പ്രചരിപ്പിക്കുന്നതിനായി സ്വാമി വിവേകാനന്ദൻ സ്ഥാപിച്ച പ്രസ്ഥാനമാണ് 'രാമകൃഷ്ണ മിഷൻ'."
+  },
+  {
+    q: "Under whose patronage was the second meeting of 'Aryavaidyasamajam' held in 1079 (Malayalam Era)?",
+    o: ["Vidwan Ettan Thampuran of Calicut", "Uthram Thirunal Maharaja", "Vaikunta Swamikal", "Chattampi Swamikal"],
+    a: 0,
+    e: "Explanation: ആര്യവൈദ്യസമാജത്തിന്റെ രണ്ടാമത്തെ വാർഷിക സമ്മേളനം (1079-ൽ) നടന്നത് കാലിക്കറ്റിലെ വിദ്വാൻ ഏട്ടൻ തമ്പുരാന്റെ രക്ഷാകർതൃത്വത്തിലാണ്."
+  },
+  {
+    q: "Where was the social reformer Vaikunta Swamikal born?",
+    o: ["Kannammoola", "Shastamkoyil in Kanyakumari", "Chempazhanti", "Venganoor"],
+    a: 1,
+    e: "Explanation: കേരളത്തിലെ ആദ്യകാല സാമൂഹിക പരിഷ്കർത്താക്കളിൽ ഒരാളായ വൈകുണ്ഠ സ്വാമികൾ ജനിച്ചത് കന്യാകുമാരിയിലെ 'ശാസ്താംകോവിൽ' എന്ന സ്ഥലത്താണ്."
+  },
+  {
+    q: "Who started the organization named 'Sahodara Prasthanam'?",
+    o: ["Sri Narayana Guru", "Sahodaran Ayyappan", "Pandit K.P. Karuppan", "Vagbhatananda"],
+    a: 1,
+    e: "Explanation: പാഠപുസ്തകത്തിലെ പട്ടിക പ്രകാരം ജാതിരഹിത സമൂഹത്തിനായി 'സഹോദര പ്രസ്ഥാനം' ആരംഭിച്ചത് സഹോദരൻ അയ്യപ്പനാണ്."
+  },
+  {
+    q: "Which organization was established by Pandit K.P. Karuppan?",
+    o: ["Araya Samajam", "Nair Service Society", "Yogakshemasabha", "Samatwasamajam"],
+    a: 0,
+    e: "Explanation: പിന്നാക്ക സമുദായങ്ങളുടെ പുരോഗതിക്കായി പണ്ഡിറ്റ് കെ.പി. കറുപ്പൻ സ്ഥാപിച്ച സംഘടനയാണ് 'അരയ സമാജം'."
+  },
+  {
+    q: "In which year did the British government pass the Hindu Widow Remarriage Act?",
+    o: ["1829", "1856", "1875", "1893"],
+    a: 1,
+    e: "Explanation: ഈശ്വരചന്ദ്ര വിദ്യാസാഗറിന്റെ ശക്തമായ പ്രവർത്തനങ്ങളുടെ ഫലമായി ബ്രിട്ടീഷ് ഗവൺമെന്റ് 'ഹിന്ദു വിധവാ പുനർവിവാഹ നിയമം' (Hindu Widow Remarriage Act) പാസാക്കിയത് 1856-ലാണ്."
+  },
+  {
+    q: "Which social reformer founded the organization 'Hitakarini Samaj'?",
+    o: ["Atmaram Pandurang", "Viresalingam", "Jyotiba Phule", "Sir Syed Ahmad Khan"],
+    a: 1,
+    e: "Explanation: സാമൂഹിക പരിഷ്കരണങ്ങൾക്കായി വീരേശലിംഗം (Viresalingam) സ്ഥാപിച്ച സംഘടനയാണ് 'ഹിതകാരിണി സമാജം'."
+  },
+  {
+    q: "Who founded the 'Prarthana Samaj' which campaigned for social reforms like inter-dining and inter-caste marriage?",
+    o: ["Swami Dayanand Saraswati", "Atmaram Pandurang", "Annie Besant", "Swami Vivekananda"],
+    a: 1,
+    e: "Explanation: ബോംബെ കേന്ദ്രീകരിച്ച് സാമൂഹിക പരിഷ്കരണങ്ങൾക്കായി 'പ്രാർത്ഥനാ സമാജം' സ്ഥാപിച്ചത് ആത്മാറാം പാണ്ഡുരംഗ് ആണ്."
+  },
+  {
+    q: "Who was the leader of the 'Self Respect Movement' that opposed Brahmanical supremacy?",
+    o: ["Jyotiba Phule", "E.V. Ramaswami Naicker", "Sir Syed Ahmad Khan", "Sree Narayana Guru"],
+    a: 1,
+    e: "Explanation: ദക്ഷിണേന്ത്യയിൽ ബ്രാഹ്മണ മേധാവിത്വത്തിനും ജാതിവ്യവസ്ഥയ്ക്കും എതിരെ 'ആത്മാഭിമാന പ്രസ്ഥാനം' (Self Respect Movement) നയിച്ചത് ഇ.വി. രാമസ്വാമി നായ്ക്കർ ആണ്."
+  },
+  {
+    q: "Who founded the 'Arya Mahila Sabha', an organization dedicated to the uplift of women?",
+    o: ["Arya Pallam", "Pandita Rama Bhai", "Devaki Narikkattiri", "Parvathy Nenmenimangalam"],
+    a: 1,
+    e: "Explanation: സ്ത്രീകളുടെ അവകാശങ്ങൾക്കും പുരോഗതിക്കുമായി 'ആര്യ മഹിളാ സഭ' സ്ഥാപിച്ചത് പണ്ഡിത രമാബായ് ആണ്."
+  },
+  {
+    q: "Who was the editor of the Swadeshabhimani newspaper when it was confiscated by the Divan of Travancore in 1910?",
+    o: ["Ramakrishna Pillai", "Vakkom Abdul Khader Maulavi", "Vagbhatananda", "V.T. Bhattathiripad"],
+    a: 0,
+    e: "Explanation: 1910-ൽ തിരുവിതാംകൂർ ദിവാൻ സ്വദേശാഭിമാനി പത്രം കണ്ടുകെട്ടുന്ന സമയത്ത് അതിന്റെ എഡിറ്ററായി പ്രവർത്തിച്ചിരുന്ന രാമകൃഷ്ണപിള്ള ആയിരുന്നു."
+  },
+  
+];
+
+const KEYS = ['A', 'B', 'C', 'D'];
+let ans = new Array(Q.length).fill(-1);
+let done = new Array(Q.length).fill(false);
+
+let globalTimeLeft = 1800; 
+let globalTmr = null;
+
+function startGlobalTimer(){
+  if(globalTmr) return; 
+  updTimerDisplay();
+  globalTmr = setInterval(() => {
+    globalTimeLeft--;
+    updTimerDisplay();
+    if(globalTimeLeft <= 0){
+      clearInterval(globalTmr);
+      globalTmr = null;
+      showResults();
+    }
+  }, 1000);
+}
+
+function updTimerDisplay(){
+  const el = document.getElementById('tmr');
+  if(!el) return;
+  const mins = Math.floor(globalTimeLeft / 60);
+  const secs = globalTimeLeft % 60;
+  el.textContent = (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+  if(globalTimeLeft <= 120){
+    el.className = 'timer-txt red';
+  } else {
+    el.className = 'timer-txt';
+  }
+}
+
+function renderAllQuestions(){
+  let html = `
+  <div class="top-bar">
+    <div class="header-profile">
+      <div class="header-text-block">
+        <span class="quiz-title">KTET GURU PRACTICE TEST</span>
+        <div style="margin-top: 2px;"><a href="https://guruplusblog.blogspot.com/" target="_blank" style="color: #93C5FD; font-size: 11px; font-weight: 600; text-decoration: none; word-break: break-all;">https://guruplusblog.blogspot.com/</a></div>
+      </div>
+      <div class="header-actions">
+        <a href="https://wa.me/919539846888" target="_blank" class="whatsapp-btn">
+          WhatsApp
+        </a>
+        <img src="myphoto.jpeg" alt="Profile" class="profile-pic" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="top-row" style="margin-top: 10px;">
+      <div class="timer-pill">
+        <span class="timer-label" style="margin-right:4px;">Time Left:</span>
+        <span class="timer-txt" id="tmr">30:00</span>
+      </div>
+      <span class="q-badge">Total: ${Q.length}</span>
+    </div>
+  </div>`;
+
+  Q.forEach((q, qIdx) => {
+    const isD = done[qIdx];
+    const ua = ans[qIdx];
+    
+    let optsHtml = q.o.map((o, oIdx) => {
+      let cls = 'opt';
+      if (isD) {
+        if (oIdx === q.a) cls += ' correct-ans';
+        else if (oIdx === ua) cls += ' wrong-ans';
+        else cls += ' neutral-locked';
+      } else {
+        cls += ' unanswered';
+      }
+      return `<div class="${cls}" onclick="pick(${qIdx}, ${oIdx})"><span class="opt-key ${KEYS[oIdx]}">${KEYS[oIdx]}</span><span class="opt-txt">${o}</span></div>`;
+    }).join('');
+
+    let expHtml = '';
+    if (isD) {
+      const ok = ua === q.a;
+      expHtml = `<div class="exp-box ${ok ? 'correct' : 'wrong'}"><div class="exp-label">${ok ? '✓ Correct!' : '✗ Incorrect'}</div>${q.e}</div>`;
+    }
+
+    html += `
+    <div class="q-container" id="q-box-${qIdx}">
+      <div class="q-num">Question ${qIdx + 1}</div>
+      <div class="q-text">${q.q.replace(/\n/g, '<br>')}</div>
+      <div class="opts">${optsHtml}</div>
+      ${expHtml}
+    </div>`;
+  });
+
+  html += `
+  <div class="action-container">
+    <button class="btn-submit-all" onclick="showResults()">Submit Test</button>
+  </div>`;
+
+  document.getElementById('app').innerHTML = html;
+  updTimerDisplay();
+}
+
+function pick(qIdx, oIdx){
+  if(done[qIdx]) return;
+  ans[qIdx] = oIdx;
+  done[qIdx] = true;
+  
+  const q = Q[qIdx];
+  const ua = ans[qIdx];
+  const ok = ua === q.a;
+
+  if (ok) {
+    sndCorrect.currentTime = 0;
+    sndCorrect.play().catch(e => console.log("Audio play blocked until user interaction"));
+  }
+  
+  const qBox = document.getElementById(`q-box-${qIdx}`);
+  if(qBox) {
+    let optsHtml = q.o.map((o, idx) => {
+      let cls = 'opt';
+      if (idx === q.a) cls += ' correct-ans';
+      else if (idx === ua) cls += ' wrong-ans';
+      else cls += ' neutral-locked';
+      return `<div class="${cls}" onclick="pick(${qIdx}, ${idx})"><span class="opt-key ${KEYS[idx]}">${KEYS[idx]}</span><span class="opt-txt">${o}</span></div>`;
+    }).join('');
+
+    let expHtml = `<div class="exp-box ${ok ? 'correct' : 'wrong'}"><div class="exp-label">${ok ? '✓ Correct!' : '✗ Incorrect'}</div>${q.e}</div>`;
+
+    qBox.innerHTML = `
+      <div class="q-num">Question ${qIdx + 1}</div>
+      <div class="q-text">${q.q.replace(/\n/g, '<br>')}</div>
+      <div class="opts">${optsHtml}</div>
+      ${expHtml}
+    `;
+  }
+}
+
+function showResults(){
+  if(globalTmr) {
+    clearInterval(globalTmr);
+    globalTmr = null;
+  }
+  let c=0, w=0, s=0;
+  ans.forEach((a, i) => { if(a === -1) s++; else if(a === Q[i].a) c++; else w++; });
+  const pct = Math.round((c / Q.length) * 100);
+  const grade = pct >= 80 ? 'Excellent!' : pct >= 60 ? 'Good effort!' : pct >= 40 ? 'Keep practising' : 'Keep going!';
+  
+  let rev = Q.map((q, i) => {
+    const ua = ans[i], isC = ua === q.a, isS = ua === -1;
+    const rc = isS ? 'rs' : isC ? 'rc' : 'rw';
+    const bl = isS ? 'Skipped' : isC ? 'Correct' : 'Wrong';
+    return `<div class="r-card ${rc}">
+      <div class="r-head"><span class="r-badge ${rc}">${bl}</span><span class="r-qnum">Q${i+1}</span></div>
+      <div class="r-qtxt">${q.q.replace(/\n/g, '<br>')}</div>
+      ${!isS && !isC ? `<div class="r-ans wrong">Your answer: ${KEYS[ua]}. ${q.o[ua]}</div>` : ''}
+      <div class="r-ans correct">Correct: ${KEYS[q.a]}. ${q.o[q.a]}</div>
+      <div class="r-exp">${q.e}</div>
+    </div>`;
+  }).join('');
+  
+  document.getElementById('app').innerHTML = `
+  <div class="result-top">
+    <div class="score-ring"><span class="score-big">${c}</span><span class="score-sub">/ ${Q.length}</span></div>
+    <div class="result-label">${grade}</div>
+    <div class="result-sub">${pct}% · ${c} correct out of ${Q.length}</div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-c green"><div class="stat-n">${c}</div><div class="stat-l">Correct</div></div>
+    <div class="stat-c red"><div class="stat-n">${w}</div><div class="stat-l">Wrong</div></div>
+    <div class="stat-c gray"><div class="stat-n">${s}</div><div class="stat-l">Skipped</div></div>
+  </div>
+  <div class="review-title">Full review</div>
+  ${rev}
+  <button class="restart-btn" onclick="restartQuiz()">Restart quiz</button>`;
+  window.scrollTo(0,0);
+}
+
+function restartQuiz(){
+  ans = new Array(Q.length).fill(-1);
+  done = new Array(Q.length).fill(false);
+  globalTimeLeft = 1800;
+  startGlobalTimer();
+  renderAllQuestions();
+  window.scrollTo(0,0);
+}
+
+startGlobalTimer();
+renderAllQuestions();
+</script>
+
+</body>
+</html>
